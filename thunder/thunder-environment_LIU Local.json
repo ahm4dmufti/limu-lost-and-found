@@ -1,0 +1,45 @@
+{
+  "client": "Thunder Client",
+  "environmentName": "LIU Local",
+  "environmentId": "69a788bd-f337-4afb-bfd4-a83a434b2310",
+  "dateExported": "2026-12-17T14:19:19.693Z",
+  "version": "1.2",
+  "variables": [
+    {
+      "name": "baseUrl",
+      "value": "http://127.0.0.1:8000/api"
+    },
+    {
+      "name": "memberToken",
+      "value": ""
+    },
+    {
+      "name": "member2Token",
+      "value": ""
+    },
+    {
+      "name": "officerToken",
+      "value": ""
+    },
+    {
+      "name": "reportId",
+      "value": ""
+    },
+    {
+      "name": "foundReportId",
+      "value": ""
+    },
+    {
+      "name": "claimId",
+      "value": ""
+    },
+    {
+      "name": "cancelReportId",
+      "value": ""
+    },
+    {
+      "name": "verifyUrl",
+      "value": ""
+    }
+  ]
+}

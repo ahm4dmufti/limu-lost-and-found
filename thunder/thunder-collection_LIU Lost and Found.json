@@ -1,0 +1,1254 @@
+{
+  "client": "Thunder Client",
+  "collectionName": "LIU Lost and Found",
+  "dateExported": "2026-12-17T14:08:42.538Z",
+  "version": "1.2",
+  "folders": [
+    {
+      "_id": "411324ce-976c-462f-b040-b6ec3e071088",
+      "name": "Auth",
+      "containerId": "",
+      "created": "2026-12-17T14:08:42.538Z",
+      "sortNum": 10000
+    },
+    {
+      "_id": "8800af4c-7778-4a70-a851-8e4adac66ce7",
+      "name": "Reports",
+      "containerId": "",
+      "created": "2026-12-17T14:08:42.538Z",
+      "sortNum": 20000
+    },
+    {
+      "_id": "57ff3a62-aa48-4151-88b4-9ec64f557dc9",
+      "name": "Claims",
+      "containerId": "",
+      "created": "2026-12-17T14:08:42.538Z",
+      "sortNum": 30000
+    },
+    {
+      "_id": "401c555c-0d7a-4fa9-95bf-3503a49b3603",
+      "name": "Officer",
+      "containerId": "",
+      "created": "2026-12-17T14:08:42.538Z",
+      "sortNum": 40000
+    }
+  ],
+  "requests": [
+    {
+      "_id": "6373d958-b1ee-479a-bdf4-4b9b8e37c405",
+      "colId": "23515e50-0176-4b5c-a194-e6b9ee399bbf",
+      "containerId": "411324ce-976c-462f-b040-b6ec3e071088",
+      "name": "Register (valid LIU email)",
+      "url": "{{baseUrl}}/register",
+      "method": "POST",
+      "sortNum": 10000,
+      "created": "2026-12-17T14:08:42.538Z",
+      "modified": "2026-12-17T14:08:42.538Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "201"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"name\": \"Sara Student\",\n  \"email\": \"sara@limu.edu.ly\",\n  \"member_type\": \"student\",\n  \"password\": \"password123\",\n  \"password_confirmation\": \"password123\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "97a1875a-515b-4fe1-97b2-c85c03c11899",
+      "colId": "23515e50-0176-4b5c-a194-e6b9ee399bbf",
+      "containerId": "411324ce-976c-462f-b040-b6ec3e071088",
+      "name": "Verify email - open the link from the registration mail (paste it into verifyUrl)",
+      "url": "{{verifyUrl}}",
+      "method": "GET",
+      "sortNum": 20000,
+      "created": "2026-12-17T14:08:42.538Z",
+      "modified": "2026-12-17T14:08:42.538Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ]
+    },
+    {
+      "_id": "143c7a65-601f-4a87-90fa-708c890756c5",
+      "colId": "23515e50-0176-4b5c-a194-e6b9ee399bbf",
+      "containerId": "411324ce-976c-462f-b040-b6ec3e071088",
+      "name": "X Register - non-LIU email (should fail 422)",
+      "url": "{{baseUrl}}/register",
+      "method": "POST",
+      "sortNum": 30000,
+      "created": "2026-12-17T14:08:42.538Z",
+      "modified": "2026-12-17T14:08:42.538Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "422"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"name\": \"Outsider\",\n  \"email\": \"outsider@gmail.com\",\n  \"member_type\": \"student\",\n  \"password\": \"password123\",\n  \"password_confirmation\": \"password123\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "0aa028a0-1d9e-4024-b83f-d7b0aecd3bee",
+      "colId": "23515e50-0176-4b5c-a194-e6b9ee399bbf",
+      "containerId": "411324ce-976c-462f-b040-b6ec3e071088",
+      "name": "Login - member (saves memberToken)",
+      "url": "{{baseUrl}}/login",
+      "method": "POST",
+      "sortNum": 40000,
+      "created": "2026-12-17T14:08:42.538Z",
+      "modified": "2026-12-17T14:08:42.538Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        },
+        {
+          "type": "set-env-var",
+          "custom": "json.token",
+          "action": "setto",
+          "value": "{{memberToken}}"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"email\": \"member1@limu.edu.ly\",\n  \"password\": \"password\",\n  \"device_name\": \"thunder\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "81b0729a-ceb9-4a05-875a-a6395829689c",
+      "colId": "23515e50-0176-4b5c-a194-e6b9ee399bbf",
+      "containerId": "411324ce-976c-462f-b040-b6ec3e071088",
+      "name": "Login - member 2 (saves member2Token)",
+      "url": "{{baseUrl}}/login",
+      "method": "POST",
+      "sortNum": 50000,
+      "created": "2026-12-17T14:08:42.538Z",
+      "modified": "2026-12-17T14:08:42.538Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        },
+        {
+          "type": "set-env-var",
+          "custom": "json.token",
+          "action": "setto",
+          "value": "{{member2Token}}"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"email\": \"member2@limu.edu.ly\",\n  \"password\": \"password\",\n  \"device_name\": \"thunder\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "f40eaf8c-0b9a-4390-ad3a-371305afccf1",
+      "colId": "23515e50-0176-4b5c-a194-e6b9ee399bbf",
+      "containerId": "411324ce-976c-462f-b040-b6ec3e071088",
+      "name": "Login - officer (saves officerToken)",
+      "url": "{{baseUrl}}/login",
+      "method": "POST",
+      "sortNum": 60000,
+      "created": "2026-12-17T14:08:42.538Z",
+      "modified": "2026-12-17T14:08:42.538Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        },
+        {
+          "type": "set-env-var",
+          "custom": "json.token",
+          "action": "setto",
+          "value": "{{officerToken}}"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"email\": \"officer@limu.edu.ly\",\n  \"password\": \"password\",\n  \"device_name\": \"thunder\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "344ada71-33af-4d9e-b2ed-e3e2a54b10fb",
+      "colId": "23515e50-0176-4b5c-a194-e6b9ee399bbf",
+      "containerId": "411324ce-976c-462f-b040-b6ec3e071088",
+      "name": "X Login - unverified email (403 once Sara is registered)",
+      "url": "{{baseUrl}}/login",
+      "method": "POST",
+      "sortNum": 70000,
+      "created": "2026-12-17T14:08:42.538Z",
+      "modified": "2026-12-17T14:08:42.538Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "403"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"email\": \"sara@limu.edu.ly\",\n  \"password\": \"password123\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "62f09917-1e96-4666-9b2f-d8f67b898d5d",
+      "colId": "23515e50-0176-4b5c-a194-e6b9ee399bbf",
+      "containerId": "411324ce-976c-462f-b040-b6ec3e071088",
+      "name": "Me",
+      "url": "{{baseUrl}}/me",
+      "method": "GET",
+      "sortNum": 80000,
+      "created": "2026-12-17T14:08:42.538Z",
+      "modified": "2026-12-17T14:08:42.538Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{memberToken}}"
+      }
+    },
+    {
+      "_id": "fe0094c6-f2a9-435c-b372-0275e66396b4",
+      "colId": "23515e50-0176-4b5c-a194-e6b9ee399bbf",
+      "containerId": "411324ce-976c-462f-b040-b6ec3e071088",
+      "name": "Categories",
+      "url": "{{baseUrl}}/categories",
+      "method": "GET",
+      "sortNum": 90000,
+      "created": "2026-12-17T14:08:42.538Z",
+      "modified": "2026-12-17T14:08:42.538Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{memberToken}}"
+      }
+    },
+    {
+      "_id": "2b6ba8f8-89e7-4202-afde-06580af265a3",
+      "colId": "23515e50-0176-4b5c-a194-e6b9ee399bbf",
+      "containerId": "411324ce-976c-462f-b040-b6ec3e071088",
+      "name": "Logout (revokes memberToken - log in again afterwards)",
+      "url": "{{baseUrl}}/logout",
+      "method": "POST",
+      "sortNum": 100000,
+      "created": "2026-12-17T14:08:42.538Z",
+      "modified": "2026-12-17T14:08:42.538Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{memberToken}}"
+      }
+    },
+    {
+      "_id": "dfdabb4b-9f42-4ff0-88b3-9ab803187fb8",
+      "colId": "23515e50-0176-4b5c-a194-e6b9ee399bbf",
+      "containerId": "8800af4c-7778-4a70-a851-8e4adac66ce7",
+      "name": "S1 - Member reports a LOST item (saves reportId)",
+      "url": "{{baseUrl}}/reports",
+      "method": "POST",
+      "sortNum": 10000,
+      "created": "2026-12-17T14:08:42.538Z",
+      "modified": "2026-12-17T14:08:42.538Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "201"
+        },
+        {
+          "type": "set-env-var",
+          "custom": "json.data.id",
+          "action": "setto",
+          "value": "{{reportId}}"
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{memberToken}}"
+      },
+      "body": {
+        "type": "formdata",
+        "raw": "",
+        "form": [
+          {
+            "name": "type",
+            "value": "lost"
+          },
+          {
+            "name": "category_id",
+            "value": "1"
+          },
+          {
+            "name": "description",
+            "value": "Black leather wallet with a blue library card"
+          },
+          {
+            "name": "location",
+            "value": "Library, 2nd floor"
+          },
+          {
+            "name": "event_date",
+            "value": "2025-11-20"
+          }
+        ],
+        "files": []
+      }
+    },
+    {
+      "_id": "9fc05805-a3f1-4ec9-8e24-7cc2f5b9e925",
+      "colId": "23515e50-0176-4b5c-a194-e6b9ee399bbf",
+      "containerId": "8800af4c-7778-4a70-a851-8e4adac66ce7",
+      "name": "S2 - Member 2 reports a FOUND item (saves foundReportId)",
+      "url": "{{baseUrl}}/reports",
+      "method": "POST",
+      "sortNum": 20000,
+      "created": "2026-12-17T14:08:42.538Z",
+      "modified": "2026-12-17T14:08:42.538Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "201"
+        },
+        {
+          "type": "set-env-var",
+          "custom": "json.data.id",
+          "action": "setto",
+          "value": "{{foundReportId}}"
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{member2Token}}"
+      },
+      "body": {
+        "type": "formdata",
+        "raw": "",
+        "form": [
+          {
+            "name": "type",
+            "value": "found"
+          },
+          {
+            "name": "category_id",
+            "value": "1"
+          },
+          {
+            "name": "description",
+            "value": "Brown wallet found on a bench"
+          },
+          {
+            "name": "location",
+            "value": "Cafeteria entrance"
+          },
+          {
+            "name": "event_date",
+            "value": "2025-11-21"
+          },
+          {
+            "name": "hidden_details",
+            "value": "Contains a blue library card and a photo of a cat"
+          }
+        ],
+        "files": []
+      }
+    },
+    {
+      "_id": "ea834e01-a51c-4423-bd59-7253c2ddbe6f",
+      "colId": "23515e50-0176-4b5c-a194-e6b9ee399bbf",
+      "containerId": "8800af4c-7778-4a70-a851-8e4adac66ce7",
+      "name": "Create found report to cancel (saves cancelReportId)",
+      "url": "{{baseUrl}}/reports",
+      "method": "POST",
+      "sortNum": 30000,
+      "created": "2026-12-17T14:08:42.538Z",
+      "modified": "2026-12-17T14:08:42.538Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "201"
+        },
+        {
+          "type": "set-env-var",
+          "custom": "json.data.id",
+          "action": "setto",
+          "value": "{{cancelReportId}}"
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{member2Token}}"
+      },
+      "body": {
+        "type": "formdata",
+        "raw": "",
+        "form": [
+          {
+            "name": "type",
+            "value": "found"
+          },
+          {
+            "name": "category_id",
+            "value": "3"
+          },
+          {
+            "name": "description",
+            "value": "Set of keys with a red tag"
+          },
+          {
+            "name": "location",
+            "value": "Parking lot"
+          },
+          {
+            "name": "event_date",
+            "value": "2025-11-22"
+          },
+          {
+            "name": "hidden_details",
+            "value": "Red tag says \"Lab 4\""
+          }
+        ],
+        "files": []
+      }
+    },
+    {
+      "_id": "adaaf7a2-b00a-4d48-a860-ee5f822f3881",
+      "colId": "23515e50-0176-4b5c-a194-e6b9ee399bbf",
+      "containerId": "8800af4c-7778-4a70-a851-8e4adac66ce7",
+      "name": "X Create found report without hidden_details (should fail 422)",
+      "url": "{{baseUrl}}/reports",
+      "method": "POST",
+      "sortNum": 40000,
+      "created": "2026-12-17T14:08:42.538Z",
+      "modified": "2026-12-17T14:08:42.538Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "422"
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{member2Token}}"
+      },
+      "body": {
+        "type": "formdata",
+        "raw": "",
+        "form": [
+          {
+            "name": "type",
+            "value": "found"
+          },
+          {
+            "name": "category_id",
+            "value": "1"
+          },
+          {
+            "name": "description",
+            "value": "Phone"
+          },
+          {
+            "name": "location",
+            "value": "Gym"
+          },
+          {
+            "name": "event_date",
+            "value": "2025-11-22"
+          }
+        ],
+        "files": []
+      }
+    },
+    {
+      "_id": "e97a1026-4e2c-440f-b90e-1224af33fdc8",
+      "colId": "23515e50-0176-4b5c-a194-e6b9ee399bbf",
+      "containerId": "8800af4c-7778-4a70-a851-8e4adac66ce7",
+      "name": "List reports",
+      "url": "{{baseUrl}}/reports",
+      "method": "GET",
+      "sortNum": 50000,
+      "created": "2026-12-17T14:08:42.538Z",
+      "modified": "2026-12-17T14:08:42.538Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{memberToken}}"
+      }
+    },
+    {
+      "_id": "24f94052-ee66-4705-986d-ad25e46a2456",
+      "colId": "23515e50-0176-4b5c-a194-e6b9ee399bbf",
+      "containerId": "8800af4c-7778-4a70-a851-8e4adac66ce7",
+      "name": "Show report",
+      "url": "{{baseUrl}}/reports/{{reportId}}",
+      "method": "GET",
+      "sortNum": 60000,
+      "created": "2026-12-17T14:08:42.538Z",
+      "modified": "2026-12-17T14:08:42.538Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{memberToken}}"
+      }
+    },
+    {
+      "_id": "e6205c99-c1e4-483b-a0ed-2675bef45fe3",
+      "colId": "23515e50-0176-4b5c-a194-e6b9ee399bbf",
+      "containerId": "8800af4c-7778-4a70-a851-8e4adac66ce7",
+      "name": "Update report (owner)",
+      "url": "{{baseUrl}}/reports/{{reportId}}",
+      "method": "PUT",
+      "sortNum": 70000,
+      "created": "2026-12-17T14:08:42.538Z",
+      "modified": "2026-12-17T14:08:42.538Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{memberToken}}"
+      },
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"category_id\": 1,\n  \"description\": \"Black leather wallet with a blue library card (updated)\",\n  \"location\": \"Library, 2nd floor\",\n  \"event_date\": \"2025-11-20\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "c7a444eb-b3c4-4c86-94d1-7c8714194873",
+      "colId": "23515e50-0176-4b5c-a194-e6b9ee399bbf",
+      "containerId": "8800af4c-7778-4a70-a851-8e4adac66ce7",
+      "name": "X After S3: edit report in custody (should fail 409)",
+      "url": "{{baseUrl}}/reports/{{foundReportId}}",
+      "method": "PUT",
+      "sortNum": 80000,
+      "created": "2026-12-17T14:08:42.538Z",
+      "modified": "2026-12-17T14:08:42.538Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "409"
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{member2Token}}"
+      },
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"category_id\": 1,\n  \"description\": \"Trying to edit after custody\",\n  \"location\": \"Cafeteria entrance\",\n  \"event_date\": \"2025-11-21\",\n  \"hidden_details\": \"changed\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "612944af-cc9f-4da2-a79c-5386c2dde3b4",
+      "colId": "23515e50-0176-4b5c-a194-e6b9ee399bbf",
+      "containerId": "8800af4c-7778-4a70-a851-8e4adac66ce7",
+      "name": "My reports",
+      "url": "{{baseUrl}}/my-reports",
+      "method": "GET",
+      "sortNum": 90000,
+      "created": "2026-12-17T14:08:42.538Z",
+      "modified": "2026-12-17T14:08:42.538Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{memberToken}}"
+      }
+    },
+    {
+      "_id": "288d9402-b9ca-4d29-af48-08c8746cf7c6",
+      "colId": "23515e50-0176-4b5c-a194-e6b9ee399bbf",
+      "containerId": "8800af4c-7778-4a70-a851-8e4adac66ce7",
+      "name": "Close report (owner, lost + open)",
+      "url": "{{baseUrl}}/reports/{{reportId}}/close",
+      "method": "PATCH",
+      "sortNum": 100000,
+      "created": "2026-12-17T14:08:42.538Z",
+      "modified": "2026-12-17T14:08:42.538Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{memberToken}}"
+      }
+    },
+    {
+      "_id": "3ebd90da-2f2e-4e1d-9824-bf0583b787e7",
+      "colId": "23515e50-0176-4b5c-a194-e6b9ee399bbf",
+      "containerId": "57ff3a62-aa48-4151-88b4-9ec64f557dc9",
+      "name": "S4 - Member claims the found item (saves claimId)",
+      "url": "{{baseUrl}}/reports/{{foundReportId}}/claims",
+      "method": "POST",
+      "sortNum": 10000,
+      "created": "2026-12-17T14:08:42.538Z",
+      "modified": "2026-12-17T14:08:42.538Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "201"
+        },
+        {
+          "type": "set-env-var",
+          "custom": "json.data.id",
+          "action": "setto",
+          "value": "{{claimId}}"
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{memberToken}}"
+      },
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"description\": \"It is my brown wallet. Inside: a blue library card and a photo of my cat.\",\n  \"lost_location\": \"Cafeteria\",\n  \"lost_date\": \"2025-11-21\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "b95c2702-26c9-4253-97e4-cb56bdf031b9",
+      "colId": "23515e50-0176-4b5c-a194-e6b9ee399bbf",
+      "containerId": "57ff3a62-aa48-4151-88b4-9ec64f557dc9",
+      "name": "X S5 - Member 2 claims own found item (should fail 403)",
+      "url": "{{baseUrl}}/reports/{{foundReportId}}/claims",
+      "method": "POST",
+      "sortNum": 20000,
+      "created": "2026-12-17T14:08:42.538Z",
+      "modified": "2026-12-17T14:08:42.538Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "403"
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{member2Token}}"
+      },
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"description\": \"My own report\",\n  \"lost_location\": \"Cafeteria\",\n  \"lost_date\": \"2025-11-21\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "35abd65c-f2e5-4796-b891-d099265361a8",
+      "colId": "23515e50-0176-4b5c-a194-e6b9ee399bbf",
+      "containerId": "57ff3a62-aa48-4151-88b4-9ec64f557dc9",
+      "name": "X Duplicate claim (should fail 409)",
+      "url": "{{baseUrl}}/reports/{{foundReportId}}/claims",
+      "method": "POST",
+      "sortNum": 30000,
+      "created": "2026-12-17T14:08:42.538Z",
+      "modified": "2026-12-17T14:08:42.538Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "409"
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{memberToken}}"
+      },
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"description\": \"Second try\",\n  \"lost_location\": \"Cafeteria\",\n  \"lost_date\": \"2025-11-21\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "25034794-2d7c-4e11-8802-a5457c76b849",
+      "colId": "23515e50-0176-4b5c-a194-e6b9ee399bbf",
+      "containerId": "57ff3a62-aa48-4151-88b4-9ec64f557dc9",
+      "name": "My claims",
+      "url": "{{baseUrl}}/my-claims",
+      "method": "GET",
+      "sortNum": 40000,
+      "created": "2026-12-17T14:08:42.538Z",
+      "modified": "2026-12-17T14:08:42.538Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{memberToken}}"
+      }
+    },
+    {
+      "_id": "dfe8ab5c-f920-4b53-bce2-203cdb8562f5",
+      "colId": "23515e50-0176-4b5c-a194-e6b9ee399bbf",
+      "containerId": "401c555c-0d7a-4fa9-95bf-3503a49b3603",
+      "name": "Dashboard",
+      "url": "{{baseUrl}}/officer/dashboard",
+      "method": "GET",
+      "sortNum": 10000,
+      "created": "2026-12-17T14:08:42.538Z",
+      "modified": "2026-12-17T14:08:42.538Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{officerToken}}"
+      }
+    },
+    {
+      "_id": "72270f79-7d75-448c-9566-c1530a7b94af",
+      "colId": "23515e50-0176-4b5c-a194-e6b9ee399bbf",
+      "containerId": "401c555c-0d7a-4fa9-95bf-3503a49b3603",
+      "name": "S3 - Officer marks found item IN CUSTODY",
+      "url": "{{baseUrl}}/officer/reports/{{foundReportId}}/custody",
+      "method": "PATCH",
+      "sortNum": 20000,
+      "created": "2026-12-17T14:08:42.538Z",
+      "modified": "2026-12-17T14:08:42.538Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{officerToken}}"
+      }
+    },
+    {
+      "_id": "477f7685-278b-4b6b-ae75-e1cccf5956f1",
+      "colId": "23515e50-0176-4b5c-a194-e6b9ee399bbf",
+      "containerId": "401c555c-0d7a-4fa9-95bf-3503a49b3603",
+      "name": "Show found report (officer sees hidden_details)",
+      "url": "{{baseUrl}}/reports/{{foundReportId}}",
+      "method": "GET",
+      "sortNum": 30000,
+      "created": "2026-12-17T14:08:42.538Z",
+      "modified": "2026-12-17T14:08:42.538Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{officerToken}}"
+      }
+    },
+    {
+      "_id": "3aac9c29-b5cd-4150-a50f-c0c76b62e404",
+      "colId": "23515e50-0176-4b5c-a194-e6b9ee399bbf",
+      "containerId": "401c555c-0d7a-4fa9-95bf-3503a49b3603",
+      "name": "Cancel drop-off (uses cancelReportId)",
+      "url": "{{baseUrl}}/officer/reports/{{cancelReportId}}/cancel",
+      "method": "PATCH",
+      "sortNum": 40000,
+      "created": "2026-12-17T14:08:42.538Z",
+      "modified": "2026-12-17T14:08:42.538Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{officerToken}}"
+      }
+    },
+    {
+      "_id": "a9febe13-2743-45a7-a4e9-98d0c5ba743e",
+      "colId": "23515e50-0176-4b5c-a194-e6b9ee399bbf",
+      "containerId": "401c555c-0d7a-4fa9-95bf-3503a49b3603",
+      "name": "List claims (?status=pending)",
+      "url": "{{baseUrl}}/officer/claims",
+      "method": "GET",
+      "sortNum": 50000,
+      "created": "2026-12-17T14:08:42.538Z",
+      "modified": "2026-12-17T14:08:42.538Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [
+        {
+          "name": "status",
+          "value": "pending",
+          "isPath": false
+        }
+      ],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{officerToken}}"
+      }
+    },
+    {
+      "_id": "32b2fe71-8579-4245-933c-5ebcbc176b69",
+      "colId": "23515e50-0176-4b5c-a194-e6b9ee399bbf",
+      "containerId": "401c555c-0d7a-4fa9-95bf-3503a49b3603",
+      "name": "Review claim (claim + hidden details)",
+      "url": "{{baseUrl}}/officer/claims/{{claimId}}",
+      "method": "GET",
+      "sortNum": 60000,
+      "created": "2026-12-17T14:08:42.538Z",
+      "modified": "2026-12-17T14:08:42.538Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{officerToken}}"
+      }
+    },
+    {
+      "_id": "8b0705cc-2f87-4f30-9f28-891334a2a0b6",
+      "colId": "23515e50-0176-4b5c-a194-e6b9ee399bbf",
+      "containerId": "401c555c-0d7a-4fa9-95bf-3503a49b3603",
+      "name": "S6 - Officer APPROVES the claim",
+      "url": "{{baseUrl}}/officer/claims/{{claimId}}/approve",
+      "method": "PATCH",
+      "sortNum": 70000,
+      "created": "2026-12-17T14:08:42.538Z",
+      "modified": "2026-12-17T14:08:42.538Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{officerToken}}"
+      }
+    },
+    {
+      "_id": "7aa06503-191c-41b4-9ff1-8341f0e68b67",
+      "colId": "23515e50-0176-4b5c-a194-e6b9ee399bbf",
+      "containerId": "401c555c-0d7a-4fa9-95bf-3503a49b3603",
+      "name": "Reject claim (alternative to S6 - run instead of approve)",
+      "url": "{{baseUrl}}/officer/claims/{{claimId}}/reject",
+      "method": "PATCH",
+      "sortNum": 80000,
+      "created": "2026-12-17T14:08:42.538Z",
+      "modified": "2026-12-17T14:08:42.538Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{officerToken}}"
+      }
+    },
+    {
+      "_id": "791557d0-f452-4dfa-9768-95c2a84ac158",
+      "colId": "23515e50-0176-4b5c-a194-e6b9ee399bbf",
+      "containerId": "401c555c-0d7a-4fa9-95bf-3503a49b3603",
+      "name": "S7 - Officer RETURNS the item (ID checked)",
+      "url": "{{baseUrl}}/officer/claims/{{claimId}}/return",
+      "method": "PATCH",
+      "sortNum": 90000,
+      "created": "2026-12-17T14:08:42.538Z",
+      "modified": "2026-12-17T14:08:42.538Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{officerToken}}"
+      },
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"id_checked\": true\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "6b5753fd-3188-4a60-ac7b-7472e47639f1",
+      "colId": "23515e50-0176-4b5c-a194-e6b9ee399bbf",
+      "containerId": "401c555c-0d7a-4fa9-95bf-3503a49b3603",
+      "name": "X Member calls an officer route (should fail 403)",
+      "url": "{{baseUrl}}/officer/dashboard",
+      "method": "GET",
+      "sortNum": 100000,
+      "created": "2026-12-17T14:08:42.538Z",
+      "modified": "2026-12-17T14:08:42.538Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "403"
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{memberToken}}"
+      }
+    }
+  ]
+}
