@@ -62,11 +62,12 @@ class ReportPolicy
     }
 
     /**
-     * See the hidden verification details (NFR-02): officers only.
+     * See the hidden verification details (NFR-02): officers and the report's owner (the finder).
+     * Every other member never sees them.
      */
     public function viewHiddenDetails(User $user, Report $report): bool
     {
-        return $user->isOfficer();
+        return $user->isOfficer() || $report->isOwnedBy($user);
     }
 
     /**

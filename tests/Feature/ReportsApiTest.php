@@ -2,6 +2,7 @@
 
 use App\Enums\ReportStatus;
 use App\Models\Category;
+use App\Models\Claim;
 use App\Models\Report;
 use App\Models\User;
 use Illuminate\Http\UploadedFile;
@@ -98,18 +99,57 @@ it('closes an open lost report but never a found one (FR-06)', function () {
     expect($lost->fresh()->status)->toBe(ReportStatus::Closed);
 });
 
-it('shows hidden details to officers only (NFR-02)', function () {
+it('shows hidden details to officers and the owner only (NFR-02)', function () {
     $finder = User::factory()->create();
     $report = Report::factory()->found()->inCustody()->for($finder, 'owner')->create(['hidden_details' => 'secret sticker']);
 
+    // Any other member never sees it.
     $this->actingAs(User::factory()->create(), 'sanctum')->getJson("/api/reports/{$report->id}")
         ->assertOk()->assertJsonMissingPath('data.hidden_details');
 
+    // The finder (owner) sees their own details.
     $this->actingAs($finder, 'sanctum')->getJson("/api/reports/{$report->id}")
-        ->assertOk()->assertJsonMissingPath('data.hidden_details');
+        ->assertOk()->assertJsonPath('data.hidden_details', 'secret sticker');
 
     $this->actingAs(User::factory()->officer()->create(), 'sanctum')->getJson("/api/reports/{$report->id}")
         ->assertOk()->assertJsonPath('data.hidden_details', 'secret sticker');
+});
+
+it('keeps hidden details out of every list that is not the owner\'s or an officer\'s', function () {
+    $finder = User::factory()->create();
+    $other = User::factory()->create();
+    Report::factory()->found()->inCustody()->for($finder, 'owner')->create(['hidden_details' => 'secret sticker']);
+
+    // Browse list: other members never see it.
+    $this->actingAs($other, 'sanctum')->getJson('/api/reports')
+        ->assertOk()->assertJsonMissingPath('data.0.hidden_details');
+    expect($this->actingAs($other, 'sanctum')->getJson('/api/reports')->getContent())->not->toContain('secret sticker');
+
+    // The owner sees it in their own list.
+    $this->actingAs($finder, 'sanctum')->getJson('/api/my-reports')
+        ->assertOk()->assertJsonPath('data.0.hidden_details', 'secret sticker');
+});
+
+it('does not leak hidden details to a claimant through my-claims', function () {
+    $claimant = User::factory()->create();
+    $claim = Claim::factory()->for($claimant, 'claimant')->create();
+    $claim->report->update(['hidden_details' => 'secret sticker']);
+
+    $response = $this->actingAs($claimant, 'sanctum')->getJson('/api/my-claims')->assertOk();
+
+    expect($response->getContent())->not->toContain('secret sticker');
+});
+
+it('returns the owner their hidden details when they create or edit a found report', function () {
+    $finder = User::factory()->create();
+    $payload = lostPayload(['type' => 'found', 'hidden_details' => 'photo of a cat']);
+
+    $id = $this->actingAs($finder, 'sanctum')->postJson('/api/reports', $payload)
+        ->assertCreated()->assertJsonPath('data.hidden_details', 'photo of a cat')->json('data.id');
+
+    unset($payload['type']);
+    $this->actingAs($finder, 'sanctum')->putJson("/api/reports/{$id}", ['hidden_details' => 'photo of a dog'] + $payload)
+        ->assertOk()->assertJsonPath('data.hidden_details', 'photo of a dog');
 });
 
 it('lists found items only once they are in custody', function () {

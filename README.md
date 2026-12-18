@@ -83,6 +83,8 @@ All routes are under `/api`. Protected routes need `Authorization: Bearer <token
 
 Status codes: `401` not logged in · `403` wrong role / not the owner / own report · `404` not found · `409` action not allowed in the current state (already in custody, duplicate claim, …) · `422` validation.
 
+Hidden details: `hidden_details` of a report is only returned to officers and to the report's owner (the finder). Every other member never sees it, in any endpoint.
+
 Editing with a photo: PHP does not read multipart bodies on `PUT`, so send `POST` with a `_method=PUT` form field.
 
 ## For teammates

@@ -11,7 +11,8 @@ use Illuminate\Support\Facades\Storage;
  * JSON shape of a report.
  *
  * `hidden_details` is only included when ReportPolicy::viewHiddenDetails allows it
- * (officers only, NFR-02), so the secret never leaves the server for anyone else.
+ * (officers and the report's owner, NFR-02), so the secret never leaves the server
+ * for any other member.
  *
  * @mixin Report
  */
@@ -33,7 +34,7 @@ class ReportResource extends JsonResource
             'location' => $this->location,
             'event_date' => $this->event_date->toDateString(),
             'photo_url' => $this->photo_path ? Storage::disk('public')->url($this->photo_path) : null,
-            // NFR-02: hidden details are for officers only.
+            // NFR-02: hidden details are for officers and the report owner only.
             'hidden_details' => $this->when(
                 $user?->can('viewHiddenDetails', $this->resource),
                 $this->hidden_details,
