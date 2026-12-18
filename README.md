@@ -48,6 +48,8 @@ The seeder also creates the 9 categories (Wallet, Phone, Keys, ID / Cards, Bag, 
 
 Requests starting with **X** are "should fail" checks: non-LIU email (422), duplicate claim (409), member on an officer route (403), editing a report already in custody (409, run after S3), found report without `hidden_details` (422).
 
+The **X Login - unverified** request must run right after **Register** and before **Verify email** (afterwards the account is verified and the login succeeds).
+
 Email verification: after the valid **Register** request, open `storage/logs/laravel.log`, copy the link that starts with `http://…/api/email/verify/` from the email, and paste it into the `verifyUrl` environment variable. Then send **Verify email** (no token needed) and the new account can log in. The link is signed and expires after 60 minutes.
 
 Notes: the photo is optional – to test an upload, open S1 → Body → Form and add a `photo` file field. To re-run the scenario from the start use menu option 3. **Logout** revokes `memberToken`; log in again afterwards. The valid **Register** request only works once (the email stays taken), and the new account cannot log in until it is verified.

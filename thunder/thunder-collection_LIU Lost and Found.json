@@ -1,49 +1,49 @@
 {
   "client": "Thunder Client",
   "collectionName": "LIU Lost and Found",
-  "dateExported": "2026-12-17T14:08:42.538Z",
+  "dateExported": "2026-12-18T19:46:09.739Z",
   "version": "1.2",
   "folders": [
     {
-      "_id": "411324ce-976c-462f-b040-b6ec3e071088",
+      "_id": "633fdc71-3273-4126-9c9b-b70e239ce7ab",
       "name": "Auth",
       "containerId": "",
-      "created": "2026-12-17T14:08:42.538Z",
+      "created": "2026-12-18T19:46:09.739Z",
       "sortNum": 10000
     },
     {
-      "_id": "8800af4c-7778-4a70-a851-8e4adac66ce7",
+      "_id": "75a6e810-5d9b-43fe-86dd-b56e368f1f33",
       "name": "Reports",
       "containerId": "",
-      "created": "2026-12-17T14:08:42.538Z",
+      "created": "2026-12-18T19:46:09.739Z",
       "sortNum": 20000
     },
     {
-      "_id": "57ff3a62-aa48-4151-88b4-9ec64f557dc9",
+      "_id": "ba5a3c1a-2a3d-420c-8130-1df1f7d7066a",
       "name": "Claims",
       "containerId": "",
-      "created": "2026-12-17T14:08:42.538Z",
+      "created": "2026-12-18T19:46:09.739Z",
       "sortNum": 30000
     },
     {
-      "_id": "401c555c-0d7a-4fa9-95bf-3503a49b3603",
+      "_id": "f3aac93b-b331-4433-a8fa-ac2e7cfbfe18",
       "name": "Officer",
       "containerId": "",
-      "created": "2026-12-17T14:08:42.538Z",
+      "created": "2026-12-18T19:46:09.739Z",
       "sortNum": 40000
     }
   ],
   "requests": [
     {
-      "_id": "6373d958-b1ee-479a-bdf4-4b9b8e37c405",
-      "colId": "23515e50-0176-4b5c-a194-e6b9ee399bbf",
-      "containerId": "411324ce-976c-462f-b040-b6ec3e071088",
+      "_id": "7eb9559f-b13a-4805-b9cb-173aa6377c9d",
+      "colId": "2f33955b-e0ea-49ca-88a4-c5656ae6639d",
+      "containerId": "633fdc71-3273-4126-9c9b-b70e239ce7ab",
       "name": "Register (valid LIU email)",
       "url": "{{baseUrl}}/register",
       "method": "POST",
       "sortNum": 10000,
-      "created": "2026-12-17T14:08:42.538Z",
-      "modified": "2026-12-17T14:08:42.538Z",
+      "created": "2026-12-18T19:46:09.739Z",
+      "modified": "2026-12-18T19:46:09.739Z",
       "headers": [
         {
           "name": "Accept",
@@ -66,15 +66,46 @@
       }
     },
     {
-      "_id": "97a1875a-515b-4fe1-97b2-c85c03c11899",
-      "colId": "23515e50-0176-4b5c-a194-e6b9ee399bbf",
-      "containerId": "411324ce-976c-462f-b040-b6ec3e071088",
+      "_id": "4dcfb0b0-6c60-4e2a-8e8f-c77f2a8e30c6",
+      "colId": "2f33955b-e0ea-49ca-88a4-c5656ae6639d",
+      "containerId": "633fdc71-3273-4126-9c9b-b70e239ce7ab",
+      "name": "X Login - unverified email (run BEFORE Verify email, should fail 403)",
+      "url": "{{baseUrl}}/login",
+      "method": "POST",
+      "sortNum": 20000,
+      "created": "2026-12-18T19:46:09.739Z",
+      "modified": "2026-12-18T19:46:09.739Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "403"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"email\": \"sara@limu.edu.ly\",\n  \"password\": \"password123\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "5c7aa094-dbcf-452d-8892-5dd37c9bac63",
+      "colId": "2f33955b-e0ea-49ca-88a4-c5656ae6639d",
+      "containerId": "633fdc71-3273-4126-9c9b-b70e239ce7ab",
       "name": "Verify email - open the link from the registration mail (paste it into verifyUrl)",
       "url": "{{verifyUrl}}",
       "method": "GET",
-      "sortNum": 20000,
-      "created": "2026-12-17T14:08:42.538Z",
-      "modified": "2026-12-17T14:08:42.538Z",
+      "sortNum": 30000,
+      "created": "2026-12-18T19:46:09.739Z",
+      "modified": "2026-12-18T19:46:09.739Z",
       "headers": [
         {
           "name": "Accept",
@@ -92,15 +123,15 @@
       ]
     },
     {
-      "_id": "143c7a65-601f-4a87-90fa-708c890756c5",
-      "colId": "23515e50-0176-4b5c-a194-e6b9ee399bbf",
-      "containerId": "411324ce-976c-462f-b040-b6ec3e071088",
+      "_id": "3c2546cb-8f2f-4507-8326-cdca117be198",
+      "colId": "2f33955b-e0ea-49ca-88a4-c5656ae6639d",
+      "containerId": "633fdc71-3273-4126-9c9b-b70e239ce7ab",
       "name": "X Register - non-LIU email (should fail 422)",
       "url": "{{baseUrl}}/register",
       "method": "POST",
-      "sortNum": 30000,
-      "created": "2026-12-17T14:08:42.538Z",
-      "modified": "2026-12-17T14:08:42.538Z",
+      "sortNum": 40000,
+      "created": "2026-12-18T19:46:09.739Z",
+      "modified": "2026-12-18T19:46:09.739Z",
       "headers": [
         {
           "name": "Accept",
@@ -123,15 +154,15 @@
       }
     },
     {
-      "_id": "0aa028a0-1d9e-4024-b83f-d7b0aecd3bee",
-      "colId": "23515e50-0176-4b5c-a194-e6b9ee399bbf",
-      "containerId": "411324ce-976c-462f-b040-b6ec3e071088",
+      "_id": "39ed2bb8-f939-4b24-b468-33c16aca028f",
+      "colId": "2f33955b-e0ea-49ca-88a4-c5656ae6639d",
+      "containerId": "633fdc71-3273-4126-9c9b-b70e239ce7ab",
       "name": "Login - member (saves memberToken)",
       "url": "{{baseUrl}}/login",
       "method": "POST",
-      "sortNum": 40000,
-      "created": "2026-12-17T14:08:42.538Z",
-      "modified": "2026-12-17T14:08:42.538Z",
+      "sortNum": 50000,
+      "created": "2026-12-18T19:46:09.739Z",
+      "modified": "2026-12-18T19:46:09.739Z",
       "headers": [
         {
           "name": "Accept",
@@ -160,15 +191,15 @@
       }
     },
     {
-      "_id": "81b0729a-ceb9-4a05-875a-a6395829689c",
-      "colId": "23515e50-0176-4b5c-a194-e6b9ee399bbf",
-      "containerId": "411324ce-976c-462f-b040-b6ec3e071088",
+      "_id": "9b0c04c0-41d8-42f6-8111-edd9919f88aa",
+      "colId": "2f33955b-e0ea-49ca-88a4-c5656ae6639d",
+      "containerId": "633fdc71-3273-4126-9c9b-b70e239ce7ab",
       "name": "Login - member 2 (saves member2Token)",
       "url": "{{baseUrl}}/login",
       "method": "POST",
-      "sortNum": 50000,
-      "created": "2026-12-17T14:08:42.538Z",
-      "modified": "2026-12-17T14:08:42.538Z",
+      "sortNum": 60000,
+      "created": "2026-12-18T19:46:09.739Z",
+      "modified": "2026-12-18T19:46:09.739Z",
       "headers": [
         {
           "name": "Accept",
@@ -197,15 +228,15 @@
       }
     },
     {
-      "_id": "f40eaf8c-0b9a-4390-ad3a-371305afccf1",
-      "colId": "23515e50-0176-4b5c-a194-e6b9ee399bbf",
-      "containerId": "411324ce-976c-462f-b040-b6ec3e071088",
+      "_id": "a2d01e69-35e1-4c75-bcc9-497bf655e124",
+      "colId": "2f33955b-e0ea-49ca-88a4-c5656ae6639d",
+      "containerId": "633fdc71-3273-4126-9c9b-b70e239ce7ab",
       "name": "Login - officer (saves officerToken)",
       "url": "{{baseUrl}}/login",
       "method": "POST",
-      "sortNum": 60000,
-      "created": "2026-12-17T14:08:42.538Z",
-      "modified": "2026-12-17T14:08:42.538Z",
+      "sortNum": 70000,
+      "created": "2026-12-18T19:46:09.739Z",
+      "modified": "2026-12-18T19:46:09.739Z",
       "headers": [
         {
           "name": "Accept",
@@ -234,46 +265,15 @@
       }
     },
     {
-      "_id": "344ada71-33af-4d9e-b2ed-e3e2a54b10fb",
-      "colId": "23515e50-0176-4b5c-a194-e6b9ee399bbf",
-      "containerId": "411324ce-976c-462f-b040-b6ec3e071088",
-      "name": "X Login - unverified email (403 once Sara is registered)",
-      "url": "{{baseUrl}}/login",
-      "method": "POST",
-      "sortNum": 70000,
-      "created": "2026-12-17T14:08:42.538Z",
-      "modified": "2026-12-17T14:08:42.538Z",
-      "headers": [
-        {
-          "name": "Accept",
-          "value": "application/json"
-        }
-      ],
-      "params": [],
-      "tests": [
-        {
-          "type": "res-code",
-          "custom": "",
-          "action": "equal",
-          "value": "403"
-        }
-      ],
-      "body": {
-        "type": "json",
-        "raw": "{\n  \"email\": \"sara@limu.edu.ly\",\n  \"password\": \"password123\"\n}",
-        "form": []
-      }
-    },
-    {
-      "_id": "62f09917-1e96-4666-9b2f-d8f67b898d5d",
-      "colId": "23515e50-0176-4b5c-a194-e6b9ee399bbf",
-      "containerId": "411324ce-976c-462f-b040-b6ec3e071088",
+      "_id": "64d82d91-e459-4f0d-b7f3-bb92d5af5549",
+      "colId": "2f33955b-e0ea-49ca-88a4-c5656ae6639d",
+      "containerId": "633fdc71-3273-4126-9c9b-b70e239ce7ab",
       "name": "Me",
       "url": "{{baseUrl}}/me",
       "method": "GET",
       "sortNum": 80000,
-      "created": "2026-12-17T14:08:42.538Z",
-      "modified": "2026-12-17T14:08:42.538Z",
+      "created": "2026-12-18T19:46:09.739Z",
+      "modified": "2026-12-18T19:46:09.739Z",
       "headers": [
         {
           "name": "Accept",
@@ -295,15 +295,15 @@
       }
     },
     {
-      "_id": "fe0094c6-f2a9-435c-b372-0275e66396b4",
-      "colId": "23515e50-0176-4b5c-a194-e6b9ee399bbf",
-      "containerId": "411324ce-976c-462f-b040-b6ec3e071088",
+      "_id": "921fcd65-25f0-4b82-a2af-8a652ffa8978",
+      "colId": "2f33955b-e0ea-49ca-88a4-c5656ae6639d",
+      "containerId": "633fdc71-3273-4126-9c9b-b70e239ce7ab",
       "name": "Categories",
       "url": "{{baseUrl}}/categories",
       "method": "GET",
       "sortNum": 90000,
-      "created": "2026-12-17T14:08:42.538Z",
-      "modified": "2026-12-17T14:08:42.538Z",
+      "created": "2026-12-18T19:46:09.739Z",
+      "modified": "2026-12-18T19:46:09.739Z",
       "headers": [
         {
           "name": "Accept",
@@ -325,15 +325,15 @@
       }
     },
     {
-      "_id": "2b6ba8f8-89e7-4202-afde-06580af265a3",
-      "colId": "23515e50-0176-4b5c-a194-e6b9ee399bbf",
-      "containerId": "411324ce-976c-462f-b040-b6ec3e071088",
+      "_id": "8e29f85c-8db4-4f51-adf4-d8a119e9a572",
+      "colId": "2f33955b-e0ea-49ca-88a4-c5656ae6639d",
+      "containerId": "633fdc71-3273-4126-9c9b-b70e239ce7ab",
       "name": "Logout (revokes memberToken - log in again afterwards)",
       "url": "{{baseUrl}}/logout",
       "method": "POST",
       "sortNum": 100000,
-      "created": "2026-12-17T14:08:42.538Z",
-      "modified": "2026-12-17T14:08:42.538Z",
+      "created": "2026-12-18T19:46:09.739Z",
+      "modified": "2026-12-18T19:46:09.739Z",
       "headers": [
         {
           "name": "Accept",
@@ -355,15 +355,15 @@
       }
     },
     {
-      "_id": "dfdabb4b-9f42-4ff0-88b3-9ab803187fb8",
-      "colId": "23515e50-0176-4b5c-a194-e6b9ee399bbf",
-      "containerId": "8800af4c-7778-4a70-a851-8e4adac66ce7",
+      "_id": "83915042-6ebb-44ed-bd08-5eb978634215",
+      "colId": "2f33955b-e0ea-49ca-88a4-c5656ae6639d",
+      "containerId": "75a6e810-5d9b-43fe-86dd-b56e368f1f33",
       "name": "S1 - Member reports a LOST item (saves reportId)",
       "url": "{{baseUrl}}/reports",
       "method": "POST",
       "sortNum": 10000,
-      "created": "2026-12-17T14:08:42.538Z",
-      "modified": "2026-12-17T14:08:42.538Z",
+      "created": "2026-12-18T19:46:09.739Z",
+      "modified": "2026-12-18T19:46:09.739Z",
       "headers": [
         {
           "name": "Accept",
@@ -418,15 +418,15 @@
       }
     },
     {
-      "_id": "9fc05805-a3f1-4ec9-8e24-7cc2f5b9e925",
-      "colId": "23515e50-0176-4b5c-a194-e6b9ee399bbf",
-      "containerId": "8800af4c-7778-4a70-a851-8e4adac66ce7",
+      "_id": "38c07f02-cca6-4b9c-bb7d-cb9aa68e7d92",
+      "colId": "2f33955b-e0ea-49ca-88a4-c5656ae6639d",
+      "containerId": "75a6e810-5d9b-43fe-86dd-b56e368f1f33",
       "name": "S2 - Member 2 reports a FOUND item (saves foundReportId)",
       "url": "{{baseUrl}}/reports",
       "method": "POST",
       "sortNum": 20000,
-      "created": "2026-12-17T14:08:42.538Z",
-      "modified": "2026-12-17T14:08:42.538Z",
+      "created": "2026-12-18T19:46:09.739Z",
+      "modified": "2026-12-18T19:46:09.739Z",
       "headers": [
         {
           "name": "Accept",
@@ -485,15 +485,15 @@
       }
     },
     {
-      "_id": "ea834e01-a51c-4423-bd59-7253c2ddbe6f",
-      "colId": "23515e50-0176-4b5c-a194-e6b9ee399bbf",
-      "containerId": "8800af4c-7778-4a70-a851-8e4adac66ce7",
+      "_id": "97ef0d15-e53b-4d02-8185-326e01937bb4",
+      "colId": "2f33955b-e0ea-49ca-88a4-c5656ae6639d",
+      "containerId": "75a6e810-5d9b-43fe-86dd-b56e368f1f33",
       "name": "Create found report to cancel (saves cancelReportId)",
       "url": "{{baseUrl}}/reports",
       "method": "POST",
       "sortNum": 30000,
-      "created": "2026-12-17T14:08:42.538Z",
-      "modified": "2026-12-17T14:08:42.538Z",
+      "created": "2026-12-18T19:46:09.739Z",
+      "modified": "2026-12-18T19:46:09.739Z",
       "headers": [
         {
           "name": "Accept",
@@ -552,15 +552,15 @@
       }
     },
     {
-      "_id": "adaaf7a2-b00a-4d48-a860-ee5f822f3881",
-      "colId": "23515e50-0176-4b5c-a194-e6b9ee399bbf",
-      "containerId": "8800af4c-7778-4a70-a851-8e4adac66ce7",
+      "_id": "9f62248d-c669-46b5-a3b6-c4e1f7dde358",
+      "colId": "2f33955b-e0ea-49ca-88a4-c5656ae6639d",
+      "containerId": "75a6e810-5d9b-43fe-86dd-b56e368f1f33",
       "name": "X Create found report without hidden_details (should fail 422)",
       "url": "{{baseUrl}}/reports",
       "method": "POST",
       "sortNum": 40000,
-      "created": "2026-12-17T14:08:42.538Z",
-      "modified": "2026-12-17T14:08:42.538Z",
+      "created": "2026-12-18T19:46:09.739Z",
+      "modified": "2026-12-18T19:46:09.739Z",
       "headers": [
         {
           "name": "Accept",
@@ -609,15 +609,15 @@
       }
     },
     {
-      "_id": "e97a1026-4e2c-440f-b90e-1224af33fdc8",
-      "colId": "23515e50-0176-4b5c-a194-e6b9ee399bbf",
-      "containerId": "8800af4c-7778-4a70-a851-8e4adac66ce7",
+      "_id": "c10dd9d5-d8b9-42c2-9e81-673e8db64f1c",
+      "colId": "2f33955b-e0ea-49ca-88a4-c5656ae6639d",
+      "containerId": "75a6e810-5d9b-43fe-86dd-b56e368f1f33",
       "name": "List reports",
       "url": "{{baseUrl}}/reports",
       "method": "GET",
       "sortNum": 50000,
-      "created": "2026-12-17T14:08:42.538Z",
-      "modified": "2026-12-17T14:08:42.538Z",
+      "created": "2026-12-18T19:46:09.739Z",
+      "modified": "2026-12-18T19:46:09.739Z",
       "headers": [
         {
           "name": "Accept",
@@ -639,15 +639,15 @@
       }
     },
     {
-      "_id": "24f94052-ee66-4705-986d-ad25e46a2456",
-      "colId": "23515e50-0176-4b5c-a194-e6b9ee399bbf",
-      "containerId": "8800af4c-7778-4a70-a851-8e4adac66ce7",
+      "_id": "28f325d6-260c-4d6f-b26e-8dcdaf1f638b",
+      "colId": "2f33955b-e0ea-49ca-88a4-c5656ae6639d",
+      "containerId": "75a6e810-5d9b-43fe-86dd-b56e368f1f33",
       "name": "Show report",
       "url": "{{baseUrl}}/reports/{{reportId}}",
       "method": "GET",
       "sortNum": 60000,
-      "created": "2026-12-17T14:08:42.538Z",
-      "modified": "2026-12-17T14:08:42.538Z",
+      "created": "2026-12-18T19:46:09.739Z",
+      "modified": "2026-12-18T19:46:09.739Z",
       "headers": [
         {
           "name": "Accept",
@@ -669,15 +669,15 @@
       }
     },
     {
-      "_id": "e6205c99-c1e4-483b-a0ed-2675bef45fe3",
-      "colId": "23515e50-0176-4b5c-a194-e6b9ee399bbf",
-      "containerId": "8800af4c-7778-4a70-a851-8e4adac66ce7",
+      "_id": "24732e12-5ee9-494b-a5ce-e5cde7322b89",
+      "colId": "2f33955b-e0ea-49ca-88a4-c5656ae6639d",
+      "containerId": "75a6e810-5d9b-43fe-86dd-b56e368f1f33",
       "name": "Update report (owner)",
       "url": "{{baseUrl}}/reports/{{reportId}}",
       "method": "PUT",
       "sortNum": 70000,
-      "created": "2026-12-17T14:08:42.538Z",
-      "modified": "2026-12-17T14:08:42.538Z",
+      "created": "2026-12-18T19:46:09.739Z",
+      "modified": "2026-12-18T19:46:09.739Z",
       "headers": [
         {
           "name": "Accept",
@@ -704,15 +704,15 @@
       }
     },
     {
-      "_id": "c7a444eb-b3c4-4c86-94d1-7c8714194873",
-      "colId": "23515e50-0176-4b5c-a194-e6b9ee399bbf",
-      "containerId": "8800af4c-7778-4a70-a851-8e4adac66ce7",
+      "_id": "bb105f29-d090-4de1-af3b-503c5cd9f027",
+      "colId": "2f33955b-e0ea-49ca-88a4-c5656ae6639d",
+      "containerId": "75a6e810-5d9b-43fe-86dd-b56e368f1f33",
       "name": "X After S3: edit report in custody (should fail 409)",
       "url": "{{baseUrl}}/reports/{{foundReportId}}",
       "method": "PUT",
       "sortNum": 80000,
-      "created": "2026-12-17T14:08:42.538Z",
-      "modified": "2026-12-17T14:08:42.538Z",
+      "created": "2026-12-18T19:46:09.739Z",
+      "modified": "2026-12-18T19:46:09.739Z",
       "headers": [
         {
           "name": "Accept",
@@ -739,15 +739,15 @@
       }
     },
     {
-      "_id": "612944af-cc9f-4da2-a79c-5386c2dde3b4",
-      "colId": "23515e50-0176-4b5c-a194-e6b9ee399bbf",
-      "containerId": "8800af4c-7778-4a70-a851-8e4adac66ce7",
+      "_id": "6643ae9f-b4b5-4a3c-a490-21513bdac3b1",
+      "colId": "2f33955b-e0ea-49ca-88a4-c5656ae6639d",
+      "containerId": "75a6e810-5d9b-43fe-86dd-b56e368f1f33",
       "name": "My reports",
       "url": "{{baseUrl}}/my-reports",
       "method": "GET",
       "sortNum": 90000,
-      "created": "2026-12-17T14:08:42.538Z",
-      "modified": "2026-12-17T14:08:42.538Z",
+      "created": "2026-12-18T19:46:09.739Z",
+      "modified": "2026-12-18T19:46:09.739Z",
       "headers": [
         {
           "name": "Accept",
@@ -769,15 +769,15 @@
       }
     },
     {
-      "_id": "288d9402-b9ca-4d29-af48-08c8746cf7c6",
-      "colId": "23515e50-0176-4b5c-a194-e6b9ee399bbf",
-      "containerId": "8800af4c-7778-4a70-a851-8e4adac66ce7",
+      "_id": "dacb246d-ca12-42be-9a22-2a56bae017d9",
+      "colId": "2f33955b-e0ea-49ca-88a4-c5656ae6639d",
+      "containerId": "75a6e810-5d9b-43fe-86dd-b56e368f1f33",
       "name": "Close report (owner, lost + open)",
       "url": "{{baseUrl}}/reports/{{reportId}}/close",
       "method": "PATCH",
       "sortNum": 100000,
-      "created": "2026-12-17T14:08:42.538Z",
-      "modified": "2026-12-17T14:08:42.538Z",
+      "created": "2026-12-18T19:46:09.739Z",
+      "modified": "2026-12-18T19:46:09.739Z",
       "headers": [
         {
           "name": "Accept",
@@ -799,15 +799,15 @@
       }
     },
     {
-      "_id": "3ebd90da-2f2e-4e1d-9824-bf0583b787e7",
-      "colId": "23515e50-0176-4b5c-a194-e6b9ee399bbf",
-      "containerId": "57ff3a62-aa48-4151-88b4-9ec64f557dc9",
+      "_id": "aa03d2e3-4baa-4b8a-919a-f5dc62bd44c5",
+      "colId": "2f33955b-e0ea-49ca-88a4-c5656ae6639d",
+      "containerId": "ba5a3c1a-2a3d-420c-8130-1df1f7d7066a",
       "name": "S4 - Member claims the found item (saves claimId)",
       "url": "{{baseUrl}}/reports/{{foundReportId}}/claims",
       "method": "POST",
       "sortNum": 10000,
-      "created": "2026-12-17T14:08:42.538Z",
-      "modified": "2026-12-17T14:08:42.538Z",
+      "created": "2026-12-18T19:46:09.739Z",
+      "modified": "2026-12-18T19:46:09.739Z",
       "headers": [
         {
           "name": "Accept",
@@ -840,15 +840,15 @@
       }
     },
     {
-      "_id": "b95c2702-26c9-4253-97e4-cb56bdf031b9",
-      "colId": "23515e50-0176-4b5c-a194-e6b9ee399bbf",
-      "containerId": "57ff3a62-aa48-4151-88b4-9ec64f557dc9",
+      "_id": "7bb565bc-97ad-41e8-a298-d713f30e582d",
+      "colId": "2f33955b-e0ea-49ca-88a4-c5656ae6639d",
+      "containerId": "ba5a3c1a-2a3d-420c-8130-1df1f7d7066a",
       "name": "X S5 - Member 2 claims own found item (should fail 403)",
       "url": "{{baseUrl}}/reports/{{foundReportId}}/claims",
       "method": "POST",
       "sortNum": 20000,
-      "created": "2026-12-17T14:08:42.538Z",
-      "modified": "2026-12-17T14:08:42.538Z",
+      "created": "2026-12-18T19:46:09.739Z",
+      "modified": "2026-12-18T19:46:09.739Z",
       "headers": [
         {
           "name": "Accept",
@@ -875,15 +875,15 @@
       }
     },
     {
-      "_id": "35abd65c-f2e5-4796-b891-d099265361a8",
-      "colId": "23515e50-0176-4b5c-a194-e6b9ee399bbf",
-      "containerId": "57ff3a62-aa48-4151-88b4-9ec64f557dc9",
+      "_id": "332860c0-7b94-4626-8b01-362d4195570a",
+      "colId": "2f33955b-e0ea-49ca-88a4-c5656ae6639d",
+      "containerId": "ba5a3c1a-2a3d-420c-8130-1df1f7d7066a",
       "name": "X Duplicate claim (should fail 409)",
       "url": "{{baseUrl}}/reports/{{foundReportId}}/claims",
       "method": "POST",
       "sortNum": 30000,
-      "created": "2026-12-17T14:08:42.538Z",
-      "modified": "2026-12-17T14:08:42.538Z",
+      "created": "2026-12-18T19:46:09.739Z",
+      "modified": "2026-12-18T19:46:09.739Z",
       "headers": [
         {
           "name": "Accept",
@@ -910,15 +910,15 @@
       }
     },
     {
-      "_id": "25034794-2d7c-4e11-8802-a5457c76b849",
-      "colId": "23515e50-0176-4b5c-a194-e6b9ee399bbf",
-      "containerId": "57ff3a62-aa48-4151-88b4-9ec64f557dc9",
+      "_id": "ebd501e8-050e-4984-979d-1c882d9fb6a4",
+      "colId": "2f33955b-e0ea-49ca-88a4-c5656ae6639d",
+      "containerId": "ba5a3c1a-2a3d-420c-8130-1df1f7d7066a",
       "name": "My claims",
       "url": "{{baseUrl}}/my-claims",
       "method": "GET",
       "sortNum": 40000,
-      "created": "2026-12-17T14:08:42.538Z",
-      "modified": "2026-12-17T14:08:42.538Z",
+      "created": "2026-12-18T19:46:09.739Z",
+      "modified": "2026-12-18T19:46:09.739Z",
       "headers": [
         {
           "name": "Accept",
@@ -940,15 +940,15 @@
       }
     },
     {
-      "_id": "dfe8ab5c-f920-4b53-bce2-203cdb8562f5",
-      "colId": "23515e50-0176-4b5c-a194-e6b9ee399bbf",
-      "containerId": "401c555c-0d7a-4fa9-95bf-3503a49b3603",
+      "_id": "baf4ba02-0bde-4447-b2f3-52c560c95d6e",
+      "colId": "2f33955b-e0ea-49ca-88a4-c5656ae6639d",
+      "containerId": "f3aac93b-b331-4433-a8fa-ac2e7cfbfe18",
       "name": "Dashboard",
       "url": "{{baseUrl}}/officer/dashboard",
       "method": "GET",
       "sortNum": 10000,
-      "created": "2026-12-17T14:08:42.538Z",
-      "modified": "2026-12-17T14:08:42.538Z",
+      "created": "2026-12-18T19:46:09.739Z",
+      "modified": "2026-12-18T19:46:09.739Z",
       "headers": [
         {
           "name": "Accept",
@@ -970,15 +970,15 @@
       }
     },
     {
-      "_id": "72270f79-7d75-448c-9566-c1530a7b94af",
-      "colId": "23515e50-0176-4b5c-a194-e6b9ee399bbf",
-      "containerId": "401c555c-0d7a-4fa9-95bf-3503a49b3603",
+      "_id": "82d3d7a1-5465-4fb9-9256-fa251c0755c8",
+      "colId": "2f33955b-e0ea-49ca-88a4-c5656ae6639d",
+      "containerId": "f3aac93b-b331-4433-a8fa-ac2e7cfbfe18",
       "name": "S3 - Officer marks found item IN CUSTODY",
       "url": "{{baseUrl}}/officer/reports/{{foundReportId}}/custody",
       "method": "PATCH",
       "sortNum": 20000,
-      "created": "2026-12-17T14:08:42.538Z",
-      "modified": "2026-12-17T14:08:42.538Z",
+      "created": "2026-12-18T19:46:09.739Z",
+      "modified": "2026-12-18T19:46:09.739Z",
       "headers": [
         {
           "name": "Accept",
@@ -1000,15 +1000,15 @@
       }
     },
     {
-      "_id": "477f7685-278b-4b6b-ae75-e1cccf5956f1",
-      "colId": "23515e50-0176-4b5c-a194-e6b9ee399bbf",
-      "containerId": "401c555c-0d7a-4fa9-95bf-3503a49b3603",
+      "_id": "b5d942e8-e842-4efb-a8be-8518544a61d6",
+      "colId": "2f33955b-e0ea-49ca-88a4-c5656ae6639d",
+      "containerId": "f3aac93b-b331-4433-a8fa-ac2e7cfbfe18",
       "name": "Show found report (officer sees hidden_details)",
       "url": "{{baseUrl}}/reports/{{foundReportId}}",
       "method": "GET",
       "sortNum": 30000,
-      "created": "2026-12-17T14:08:42.538Z",
-      "modified": "2026-12-17T14:08:42.538Z",
+      "created": "2026-12-18T19:46:09.739Z",
+      "modified": "2026-12-18T19:46:09.739Z",
       "headers": [
         {
           "name": "Accept",
@@ -1030,15 +1030,15 @@
       }
     },
     {
-      "_id": "3aac9c29-b5cd-4150-a50f-c0c76b62e404",
-      "colId": "23515e50-0176-4b5c-a194-e6b9ee399bbf",
-      "containerId": "401c555c-0d7a-4fa9-95bf-3503a49b3603",
+      "_id": "18cd96a1-1a58-4934-b8fb-498c9e92adfd",
+      "colId": "2f33955b-e0ea-49ca-88a4-c5656ae6639d",
+      "containerId": "f3aac93b-b331-4433-a8fa-ac2e7cfbfe18",
       "name": "Cancel drop-off (uses cancelReportId)",
       "url": "{{baseUrl}}/officer/reports/{{cancelReportId}}/cancel",
       "method": "PATCH",
       "sortNum": 40000,
-      "created": "2026-12-17T14:08:42.538Z",
-      "modified": "2026-12-17T14:08:42.538Z",
+      "created": "2026-12-18T19:46:09.739Z",
+      "modified": "2026-12-18T19:46:09.739Z",
       "headers": [
         {
           "name": "Accept",
@@ -1060,15 +1060,15 @@
       }
     },
     {
-      "_id": "a9febe13-2743-45a7-a4e9-98d0c5ba743e",
-      "colId": "23515e50-0176-4b5c-a194-e6b9ee399bbf",
-      "containerId": "401c555c-0d7a-4fa9-95bf-3503a49b3603",
+      "_id": "e1d4cf4e-e5b5-44e3-9855-29bf37069fd9",
+      "colId": "2f33955b-e0ea-49ca-88a4-c5656ae6639d",
+      "containerId": "f3aac93b-b331-4433-a8fa-ac2e7cfbfe18",
       "name": "List claims (?status=pending)",
       "url": "{{baseUrl}}/officer/claims",
       "method": "GET",
       "sortNum": 50000,
-      "created": "2026-12-17T14:08:42.538Z",
-      "modified": "2026-12-17T14:08:42.538Z",
+      "created": "2026-12-18T19:46:09.739Z",
+      "modified": "2026-12-18T19:46:09.739Z",
       "headers": [
         {
           "name": "Accept",
@@ -1096,15 +1096,15 @@
       }
     },
     {
-      "_id": "32b2fe71-8579-4245-933c-5ebcbc176b69",
-      "colId": "23515e50-0176-4b5c-a194-e6b9ee399bbf",
-      "containerId": "401c555c-0d7a-4fa9-95bf-3503a49b3603",
+      "_id": "9b4749c5-2a19-4cb3-8c9c-1610518ac8e2",
+      "colId": "2f33955b-e0ea-49ca-88a4-c5656ae6639d",
+      "containerId": "f3aac93b-b331-4433-a8fa-ac2e7cfbfe18",
       "name": "Review claim (claim + hidden details)",
       "url": "{{baseUrl}}/officer/claims/{{claimId}}",
       "method": "GET",
       "sortNum": 60000,
-      "created": "2026-12-17T14:08:42.538Z",
-      "modified": "2026-12-17T14:08:42.538Z",
+      "created": "2026-12-18T19:46:09.739Z",
+      "modified": "2026-12-18T19:46:09.739Z",
       "headers": [
         {
           "name": "Accept",
@@ -1126,15 +1126,15 @@
       }
     },
     {
-      "_id": "8b0705cc-2f87-4f30-9f28-891334a2a0b6",
-      "colId": "23515e50-0176-4b5c-a194-e6b9ee399bbf",
-      "containerId": "401c555c-0d7a-4fa9-95bf-3503a49b3603",
+      "_id": "df8350ff-1bb1-488c-8b97-64f00766a581",
+      "colId": "2f33955b-e0ea-49ca-88a4-c5656ae6639d",
+      "containerId": "f3aac93b-b331-4433-a8fa-ac2e7cfbfe18",
       "name": "S6 - Officer APPROVES the claim",
       "url": "{{baseUrl}}/officer/claims/{{claimId}}/approve",
       "method": "PATCH",
       "sortNum": 70000,
-      "created": "2026-12-17T14:08:42.538Z",
-      "modified": "2026-12-17T14:08:42.538Z",
+      "created": "2026-12-18T19:46:09.739Z",
+      "modified": "2026-12-18T19:46:09.739Z",
       "headers": [
         {
           "name": "Accept",
@@ -1156,15 +1156,15 @@
       }
     },
     {
-      "_id": "7aa06503-191c-41b4-9ff1-8341f0e68b67",
-      "colId": "23515e50-0176-4b5c-a194-e6b9ee399bbf",
-      "containerId": "401c555c-0d7a-4fa9-95bf-3503a49b3603",
+      "_id": "a247376a-1b01-4c34-8e05-b17961910312",
+      "colId": "2f33955b-e0ea-49ca-88a4-c5656ae6639d",
+      "containerId": "f3aac93b-b331-4433-a8fa-ac2e7cfbfe18",
       "name": "Reject claim (alternative to S6 - run instead of approve)",
       "url": "{{baseUrl}}/officer/claims/{{claimId}}/reject",
       "method": "PATCH",
       "sortNum": 80000,
-      "created": "2026-12-17T14:08:42.538Z",
-      "modified": "2026-12-17T14:08:42.538Z",
+      "created": "2026-12-18T19:46:09.739Z",
+      "modified": "2026-12-18T19:46:09.739Z",
       "headers": [
         {
           "name": "Accept",
@@ -1186,15 +1186,15 @@
       }
     },
     {
-      "_id": "791557d0-f452-4dfa-9768-95c2a84ac158",
-      "colId": "23515e50-0176-4b5c-a194-e6b9ee399bbf",
-      "containerId": "401c555c-0d7a-4fa9-95bf-3503a49b3603",
+      "_id": "b2d0ab80-38ad-4071-9c4d-5c9eeb17c6b0",
+      "colId": "2f33955b-e0ea-49ca-88a4-c5656ae6639d",
+      "containerId": "f3aac93b-b331-4433-a8fa-ac2e7cfbfe18",
       "name": "S7 - Officer RETURNS the item (ID checked)",
       "url": "{{baseUrl}}/officer/claims/{{claimId}}/return",
       "method": "PATCH",
       "sortNum": 90000,
-      "created": "2026-12-17T14:08:42.538Z",
-      "modified": "2026-12-17T14:08:42.538Z",
+      "created": "2026-12-18T19:46:09.739Z",
+      "modified": "2026-12-18T19:46:09.739Z",
       "headers": [
         {
           "name": "Accept",
@@ -1221,15 +1221,15 @@
       }
     },
     {
-      "_id": "6b5753fd-3188-4a60-ac7b-7472e47639f1",
-      "colId": "23515e50-0176-4b5c-a194-e6b9ee399bbf",
-      "containerId": "401c555c-0d7a-4fa9-95bf-3503a49b3603",
+      "_id": "734a8500-8ebd-40c8-a3f3-d8e4bb1860a6",
+      "colId": "2f33955b-e0ea-49ca-88a4-c5656ae6639d",
+      "containerId": "f3aac93b-b331-4433-a8fa-ac2e7cfbfe18",
       "name": "X Member calls an officer route (should fail 403)",
       "url": "{{baseUrl}}/officer/dashboard",
       "method": "GET",
       "sortNum": 100000,
-      "created": "2026-12-17T14:08:42.538Z",
-      "modified": "2026-12-17T14:08:42.538Z",
+      "created": "2026-12-18T19:46:09.739Z",
+      "modified": "2026-12-18T19:46:09.739Z",
       "headers": [
         {
           "name": "Accept",
